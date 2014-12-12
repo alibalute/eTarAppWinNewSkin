@@ -1,0 +1,20 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "eTarApp", "eTarApp.vcxproj", "{5F035FA2-9B8B-302C-AD24-BFE665F2E3B6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5F035FA2-9B8B-302C-AD24-BFE665F2E3B6}.Debug|Win32.ActiveCfg = Debug|Win32
+		{5F035FA2-9B8B-302C-AD24-BFE665F2E3B6}.Debug|Win32.Build.0 = Debug|Win32
+		{5F035FA2-9B8B-302C-AD24-BFE665F2E3B6}.Release|Win32.ActiveCfg = Release|Win32
+		{5F035FA2-9B8B-302C-AD24-BFE665F2E3B6}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
