@@ -1,0 +1,1759 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>sharewindow</class>
+ <widget class="QWidget" name="sharewindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>380</width>
+    <height>290</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>sharewindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget{
+background-position: top left;
+background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+}
+
+QPushButton{
+background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+}
+
+QPushButton:pressed{
+border: 1px inset gray;
+}
+
+QLabel{
+background:none;
+}
+</string>
+  </property>
+  <widget class="QPushButton" name="shareClose">
+   <property name="geometry">
+    <rect>
+     <x>295</x>
+     <y>252</y>
+     <width>75</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>10</pointsize>
+    </font>
+   </property>
+   <property name="text">
+    <string>Close</string>
+   </property>
+  </widget>
+  <widget class="QStackedWidget" name="shareStack">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>380</width>
+     <height>251</height>
+    </rect>
+   </property>
+   <property name="currentIndex">
+    <number>5</number>
+   </property>
+   <widget class="QWidget" name="share">
+    <widget class="QComboBox" name="shrFriendList">
+     <property name="geometry">
+      <rect>
+       <x>100</x>
+       <y>20</y>
+       <width>171</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrLbl">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>0</y>
+       <width>361</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>13</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Share</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrFriendBtn">
+     <property name="geometry">
+      <rect>
+       <x>40</x>
+       <y>221</y>
+       <width>91</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Friend Menu</string>
+     </property>
+    </widget>
+    <widget class="QTextEdit" name="shrBodyEdit">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>140</y>
+       <width>361</width>
+       <height>71</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;
+border:1px inset grey;</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrSendBtn">
+     <property name="geometry">
+      <rect>
+       <x>240</x>
+       <y>221</y>
+       <width>91</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Send</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrFromNameLbl">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>50</y>
+       <width>81</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>From Name:</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="shrFromName">
+     <property name="geometry">
+      <rect>
+       <x>100</x>
+       <y>50</y>
+       <width>271</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;
+border:1px inset grey;</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrChooseFile">
+     <property name="geometry">
+      <rect>
+       <x>140</x>
+       <y>221</y>
+       <width>91</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Select File</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="shrFromEmail">
+     <property name="geometry">
+      <rect>
+       <x>100</x>
+       <y>80</y>
+       <width>271</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;
+border:1px inset grey;</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrFromEmailLbl">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>80</y>
+       <width>81</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>From Email:</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrToLbl">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>20</y>
+       <width>81</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>To:</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrAttachLbl">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>110</y>
+       <width>81</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Attachment:</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrAttachNameLbl">
+     <property name="geometry">
+      <rect>
+       <x>100</x>
+       <y>110</y>
+       <width>261</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+       <weight>50</weight>
+       <bold>false</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>None Selected</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrGroupToggleBtn">
+     <property name="geometry">
+      <rect>
+       <x>280</x>
+       <y>20</y>
+       <width>91</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Switch to Groups</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="friendMenu">
+    <widget class="QLabel" name="friendMenuLbl">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>0</y>
+       <width>361</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>13</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Friend Menu</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrFriendAddBtn">
+     <property name="geometry">
+      <rect>
+       <x>50</x>
+       <y>50</y>
+       <width>121</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Add a Friend</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrFriendEditBtn">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>50</y>
+       <width>121</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Edit Friends</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrCreateGroupBtn">
+     <property name="geometry">
+      <rect>
+       <x>50</x>
+       <y>120</y>
+       <width>121</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Create a Group</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrGroupEditBtn">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>120</y>
+       <width>121</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Edit a Group</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrReturnBtn">
+     <property name="geometry">
+      <rect>
+       <x>140</x>
+       <y>190</y>
+       <width>101</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Return</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="addFriendPage">
+    <widget class="QLabel" name="shrAddFriendLbl">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>0</y>
+       <width>361</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>13</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Add Friend</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrFriendNameLbl">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>50</y>
+       <width>51</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>Name:</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrFriendEmailLbl">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>80</y>
+       <width>51</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>E-Mail:</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="shrFriendName">
+     <property name="geometry">
+      <rect>
+       <x>72</x>
+       <y>50</y>
+       <width>291</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;
+border:1px inset grey;</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="shrFriendEmail">
+     <property name="geometry">
+      <rect>
+       <x>72</x>
+       <y>80</y>
+       <width>291</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;
+border:1px inset grey;</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrAddFriendBtn">
+     <property name="geometry">
+      <rect>
+       <x>70</x>
+       <y>110</y>
+       <width>101</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>11</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Add</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrCancelAddBtn">
+     <property name="geometry">
+      <rect>
+       <x>220</x>
+       <y>110</y>
+       <width>101</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>11</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Cancel</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="editFriendPage">
+    <widget class="QLabel" name="editFriendLbl">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>0</y>
+       <width>361</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>13</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Edit Friends</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrFriendEditRtnBtn">
+     <property name="geometry">
+      <rect>
+       <x>250</x>
+       <y>160</y>
+       <width>114</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Cancel</string>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="shrFrEditList">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>25</y>
+       <width>341</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;</string>
+     </property>
+     <property name="currentIndex">
+      <number>-1</number>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrFrEditNameLbl">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>70</y>
+       <width>62</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>Name:</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrFrEditEmailLbl">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>110</y>
+       <width>62</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>E-Mail:</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="shrFrEditNameBox">
+     <property name="geometry">
+      <rect>
+       <x>90</x>
+       <y>70</y>
+       <width>261</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="shrFrEditEmailBox">
+     <property name="geometry">
+      <rect>
+       <x>90</x>
+       <y>110</y>
+       <width>261</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrFrEditSaveBtn">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>160</y>
+       <width>114</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Save</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrFrEditDelBtn">
+     <property name="geometry">
+      <rect>
+       <x>130</x>
+       <y>160</y>
+       <width>114</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Delete Friend</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="addGroupPage">
+    <widget class="QLabel" name="createGrpLbl">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>0</y>
+       <width>361</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>13</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Create Group</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrGrpRtn">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>210</y>
+       <width>114</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Cancel</string>
+     </property>
+    </widget>
+    <widget class="QListWidget" name="shrGrpFriendList">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>40</y>
+       <width>151</width>
+       <height>131</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;</string>
+     </property>
+    </widget>
+    <widget class="QListWidget" name="curGrpList">
+     <property name="geometry">
+      <rect>
+       <x>220</x>
+       <y>40</y>
+       <width>151</width>
+       <height>131</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="allFriendLbl">
+     <property name="geometry">
+      <rect>
+       <x>11</x>
+       <y>20</y>
+       <width>171</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>11</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>Friends</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="curGrpLbl">
+     <property name="geometry">
+      <rect>
+       <x>220</x>
+       <y>20</y>
+       <width>171</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>11</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>Added to Group</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrAddToGrpBtn">
+     <property name="geometry">
+      <rect>
+       <x>170</x>
+       <y>70</y>
+       <width>41</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>&gt;&gt;</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrRemoveFromGrpBtn">
+     <property name="geometry">
+      <rect>
+       <x>170</x>
+       <y>110</y>
+       <width>41</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>&lt;&lt;</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrGrpNameLbl">
+     <property name="geometry">
+      <rect>
+       <x>11</x>
+       <y>180</y>
+       <width>91</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="text">
+      <string>Group Name:</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="shrGrpNameEdit">
+     <property name="geometry">
+      <rect>
+       <x>110</x>
+       <y>180</y>
+       <width>261</width>
+       <height>22</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrCreateGrpBtn">
+     <property name="geometry">
+      <rect>
+       <x>60</x>
+       <y>210</y>
+       <width>114</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Create Group</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="editGroupPage">
+    <widget class="QLabel" name="editGroupLbl">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>0</y>
+       <width>361</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>13</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Edit a Group</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrGrpEditRtnBtn">
+     <property name="geometry">
+      <rect>
+       <x>270</x>
+       <y>200</y>
+       <width>101</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Cancel</string>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="shrGroupList">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>20</y>
+       <width>361</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;</string>
+     </property>
+    </widget>
+    <widget class="QListWidget" name="shrGrpEditFrList">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>70</y>
+       <width>151</width>
+       <height>121</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;</string>
+     </property>
+    </widget>
+    <widget class="QListWidget" name="shrGrpEditCurList">
+     <property name="geometry">
+      <rect>
+       <x>220</x>
+       <y>70</y>
+       <width>151</width>
+       <height>121</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrRemoveFromCurFriends">
+     <property name="geometry">
+      <rect>
+       <x>170</x>
+       <y>130</y>
+       <width>41</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>&lt;&lt;</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrAddToCurFriends">
+     <property name="geometry">
+      <rect>
+       <x>170</x>
+       <y>90</y>
+       <width>41</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>&gt;&gt;</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrEditGrpFriendsLbl">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>50</y>
+       <width>150</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>11</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>Unadded Friends</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shrEditGrpListLbl">
+     <property name="geometry">
+      <rect>
+       <x>220</x>
+       <y>50</y>
+       <width>150</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>11</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>Friends in Group</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrGrpEditDelBtn">
+     <property name="geometry">
+      <rect>
+       <x>140</x>
+       <y>200</y>
+       <width>101</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Delete Group</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrGrpEditSaveBtn">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>200</y>
+       <width>101</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Save</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="file">
+    <widget class="QLabel" name="fileLbl">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>0</y>
+       <width>361</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>13</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Select File</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QListWidget" name="fileList">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>30</y>
+       <width>351</width>
+       <height>171</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background:white;</string>
+     </property>
+     <property name="currentRow">
+      <number>-1</number>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrSelectOther">
+     <property name="geometry">
+      <rect>
+       <x>147</x>
+       <y>210</y>
+       <width>91</width>
+       <height>23</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Select Other..</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrFileOkay">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>210</y>
+       <width>91</width>
+       <height>23</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Select File</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="shrSelectRtnBtn">
+     <property name="geometry">
+      <rect>
+       <x>260</x>
+       <y>210</y>
+       <width>91</width>
+       <height>23</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Cancel</string>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QLabel" name="shrStatusLbl">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>260</y>
+     <width>41</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>10</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="text">
+    <string>Status:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="shrStatus">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>260</y>
+     <width>231</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>10</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>shareClose</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>hide()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>333</x>
+     <y>272</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>282</x>
+     <y>270</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrChooseFile</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrSelectFile()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>171</x>
+     <y>221</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>81</x>
+     <y>271</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrSendBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrSendMessage()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>249</x>
+     <y>227</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>212</x>
+     <y>273</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrAddFriendBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrFriendAdd()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>162</x>
+     <y>141</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>123</x>
+     <y>183</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrSelectOther</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrOtherFile()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>203</x>
+     <y>217</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>277</x>
+     <y>192</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrFriendList</sender>
+   <signal>currentIndexChanged(int)</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrUpdateOtherMenu(int)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>147</x>
+     <y>28</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>114</x>
+     <y>30</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrFileOkay</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrFileSelected()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>71</x>
+     <y>215</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>79</x>
+     <y>225</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrGroupToggleBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrGroupFriendSwitch()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>310</x>
+     <y>30</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>266</x>
+     <y>80</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrFriendBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrFriendMenu()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>59</x>
+     <y>235</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>27</x>
+     <y>255</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrReturnBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrReturn()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>195</x>
+     <y>212</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>127</x>
+     <y>207</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrFriendEditBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrFriendEditPage()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>262</x>
+     <y>71</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>259</x>
+     <y>55</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrCreateGroupBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrCreateGroupPage()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>120</x>
+     <y>144</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>151</x>
+     <y>174</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrGroupEditBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrEditGroupPage()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>256</x>
+     <y>131</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>247</x>
+     <y>111</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrFriendAddBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrAddFriend()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>107</x>
+     <y>81</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>110</x>
+     <y>36</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrAddToGrpBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrAddFriendToGroup()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>200</x>
+     <y>82</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>162</x>
+     <y>24</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrRemoveFromGrpBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrRemoveFriendFromGroup()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>178</x>
+     <y>123</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>200</x>
+     <y>24</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrCreateGrpBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrCreateGroup()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>128</x>
+     <y>227</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>136</x>
+     <y>254</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrSelectRtnBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrReturn()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>276</x>
+     <y>231</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>301</x>
+     <y>217</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrFrEditList</sender>
+   <signal>activated(QString)</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrFriendToEdit(QString)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>235</x>
+     <y>47</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>171</x>
+     <y>18</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrFrEditSaveBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrSaveEditedFriend()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>76</x>
+     <y>170</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>129</x>
+     <y>217</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrFriendEditRtnBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrFriendMenu()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>311</x>
+     <y>186</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>255</x>
+     <y>163</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrGrpRtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrFriendMenu()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>271</x>
+     <y>226</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>264</x>
+     <y>226</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrGrpEditRtnBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrFriendMenu()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>290</x>
+     <y>218</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>222</x>
+     <y>150</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrCancelAddBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrFriendMenu()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>267</x>
+     <y>146</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>235</x>
+     <y>166</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrFrEditDelBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrDeleteFriend()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>198</x>
+     <y>184</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>172</x>
+     <y>201</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrGroupList</sender>
+   <signal>activated(QString)</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrEditGroupSelected(QString)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>131</x>
+     <y>39</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>171</x>
+     <y>36</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrAddToCurFriends</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrAddFriendToEditGrp()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>198</x>
+     <y>108</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>235</x>
+     <y>87</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrRemoveFromCurFriends</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrRmvFriendFromEditGrp()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>186</x>
+     <y>139</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>185</x>
+     <y>131</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrGrpEditDelBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrGrpEditDelete()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>182</x>
+     <y>211</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>194</x>
+     <y>233</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>shrGrpEditSaveBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>sharewindow</receiver>
+   <slot>shrGrpEditSave()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>38</x>
+     <y>223</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>72</x>
+     <y>190</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+ <slots>
+  <slot>shrAddFriend()</slot>
+  <slot>shrSendMessage()</slot>
+  <slot>shrFriendAdd()</slot>
+  <slot>shrOtherFile()</slot>
+  <slot>shrUpdateOtherMenu(int)</slot>
+  <slot>shrFileSelected()</slot>
+  <slot>shrSelectFile()</slot>
+  <slot>shrCancelAdd()</slot>
+  <slot>shrGroupFriendSwitch()</slot>
+  <slot>shrFriendMenu()</slot>
+  <slot>shrReturn()</slot>
+  <slot>shrFriendEditPage()</slot>
+  <slot>shrCreateGroupPage()</slot>
+  <slot>shrEditGroupPage()</slot>
+  <slot>shrAddFriendToGroup()</slot>
+  <slot>shrRemoveFriendFromGroup()</slot>
+  <slot>shrCreateGroup()</slot>
+  <slot>shrFriendToEdit(QString)</slot>
+  <slot>shrSaveEditedFriend()</slot>
+  <slot>shrDeleteFriend()</slot>
+  <slot>shrEditGroupSelected(QString)</slot>
+  <slot>shrAddFriendToEditGrp()</slot>
+  <slot>shrRmvFriendFromEditGrp()</slot>
+  <slot>shrGrpEditDelete()</slot>
+  <slot>shrGrpEditSave()</slot>
+ </slots>
+</ui>

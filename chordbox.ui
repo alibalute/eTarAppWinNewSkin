@@ -1,0 +1,2463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>chordbox</class>
+ <widget class="QWidget" name="chordbox">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>550</width>
+    <height>429</height>
+   </rect>
+  </property>
+  <property name="focusPolicy">
+   <enum>Qt::ClickFocus</enum>
+  </property>
+  <property name="windowTitle">
+   <string>Chords</string>
+  </property>
+  <property name="windowIcon">
+   <iconset resource="mainwindow.qrc">
+    <normaloff>:/icons/Balute_icon.png</normaloff>:/icons/Balute_icon.png</iconset>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-position: top left;
+background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);</string>
+  </property>
+  <widget class="QGroupBox" name="chordTriadGroup">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>0</y>
+     <width>531</width>
+     <height>91</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>9</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="whatsThis">
+    <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'MS Shell Dlg 2'; font-size:9pt; font-weight:600; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;To play a chord left click and hold on a chord button, and play the root note on the keyboard. &lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;To set the inversion you scroll the mouse wheel or click on the desired inversion.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+   </property>
+   <property name="styleSheet">
+    <string notr="true"> QGroupBox {
+     background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+     border: 1px solid gray;
+     border-radius: 5px;
+  	 margin-top: 1ex;
+ }
+
+QGroupBox::title {
+	subcontrol-origin: margin;
+	subcontrol-position: top left; 
+	color:black;
+}
+
+QLabel{
+background:none;
+}
+
+QCheckBox{
+background:none;
+}
+
+
+
+</string>
+   </property>
+   <property name="title">
+    <string>Triads</string>
+   </property>
+   <widget class="QChordButton" name="triadMajorBtn">
+    <property name="geometry">
+     <rect>
+      <x>170</x>
+      <y>20</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>M</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>0</number>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="triadRootBox">
+    <property name="geometry">
+     <rect>
+      <x>250</x>
+      <y>70</y>
+      <width>21</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checked">
+     <bool>true</bool>
+    </property>
+    <property name="tristate">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="triadMinorBtn">
+    <property name="geometry">
+     <rect>
+      <x>220</x>
+      <y>20</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>m</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>1</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="triadDiminishedBtn">
+    <property name="geometry">
+     <rect>
+      <x>270</x>
+      <y>20</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>d</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>2</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="triadAugmentedBtn">
+    <property name="geometry">
+     <rect>
+      <x>320</x>
+      <y>20</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>+</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>3</number>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="triad1stBox">
+    <property name="geometry">
+     <rect>
+      <x>296</x>
+      <y>70</y>
+      <width>21</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checked">
+     <bool>false</bool>
+    </property>
+    <property name="tristate">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="triad2ndBox">
+    <property name="geometry">
+     <rect>
+      <x>340</x>
+      <y>70</y>
+      <width>21</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checked">
+     <bool>false</bool>
+    </property>
+    <property name="tristate">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QLabel" name="triadRootLbl">
+    <property name="geometry">
+     <rect>
+      <x>225</x>
+      <y>70</y>
+      <width>31</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+      <weight>50</weight>
+      <bold>false</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>Root</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="triad1stLbl">
+    <property name="geometry">
+     <rect>
+      <x>280</x>
+      <y>70</y>
+      <width>16</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="text">
+     <string>1st</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="triad2ndLbl">
+    <property name="geometry">
+     <rect>
+      <x>320</x>
+      <y>70</y>
+      <width>21</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="text">
+     <string>2nd</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="triadInverLbl">
+    <property name="geometry">
+     <rect>
+      <x>160</x>
+      <y>70</y>
+      <width>71</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+      <underline>true</underline>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background:none;</string>
+    </property>
+    <property name="text">
+     <string>Inversions:</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QGroupBox" name="chord7thGroup">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>100</y>
+     <width>531</width>
+     <height>91</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>9</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="whatsThis">
+    <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'MS Shell Dlg 2'; font-size:9pt; font-weight:600; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;To play a chord left click and hold on a chord button, and play the root note on the keyboard. &lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;To set the inversion you scroll the mouse wheel or click on the desired inversion.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+   </property>
+   <property name="styleSheet">
+    <string notr="true"> QGroupBox {
+     background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+     border: 1px solid gray;
+     border-radius: 5px;
+  	 margin-top: 1ex;
+ }
+
+QGroupBox::title{
+	subcontrol-origin: margin;
+	subcontrol-position: top left; 
+	color:black;
+}
+
+QLabel{
+background:none;
+}
+
+QCheckBox{
+background:none;
+}</string>
+   </property>
+   <property name="title">
+    <string>7th</string>
+   </property>
+   <widget class="QChordButton" name="sevDomSus4Btn">
+    <property name="geometry">
+     <rect>
+      <x>120</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>sus</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>5</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="sevDomSharpBtn">
+    <property name="geometry">
+     <rect>
+      <x>155</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>#5</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>6</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="sevDomFlatBtn">
+    <property name="geometry">
+     <rect>
+      <x>190</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>b5</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>7</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="sevMajorSharpBtn">
+    <property name="geometry">
+     <rect>
+      <x>235</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>#5</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>9</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="sevMajorFlatBtn">
+    <property name="geometry">
+     <rect>
+      <x>270</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>b5</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>10</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="sevMinorBtn">
+    <property name="geometry">
+     <rect>
+      <x>315</x>
+      <y>10</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>m</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>11</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="sevMinorMajorBtn">
+    <property name="geometry">
+     <rect>
+      <x>315</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>m/M</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>12</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="sevHalfDimBtn">
+    <property name="geometry">
+     <rect>
+      <x>360</x>
+      <y>10</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>Hd</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>13</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="sevDimBtn">
+    <property name="geometry">
+     <rect>
+      <x>360</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>d</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>14</number>
+    </property>
+   </widget>
+   <widget class="QLabel" name="sev1stLbl">
+    <property name="geometry">
+     <rect>
+      <x>254</x>
+      <y>73</y>
+      <width>16</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="text">
+     <string>1st</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="sevRootLbl">
+    <property name="geometry">
+     <rect>
+      <x>199</x>
+      <y>73</y>
+      <width>31</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+      <weight>50</weight>
+      <bold>false</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>Root</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="sevRootBox">
+    <property name="geometry">
+     <rect>
+      <x>225</x>
+      <y>73</y>
+      <width>16</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checked">
+     <bool>true</bool>
+    </property>
+    <property name="tristate">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QLabel" name="sev2ndLbl">
+    <property name="geometry">
+     <rect>
+      <x>304</x>
+      <y>73</y>
+      <width>21</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="text">
+     <string>2nd</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="sev2ndBox">
+    <property name="geometry">
+     <rect>
+      <x>325</x>
+      <y>73</y>
+      <width>21</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checked">
+     <bool>false</bool>
+    </property>
+    <property name="tristate">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="sev1stBox">
+    <property name="geometry">
+     <rect>
+      <x>271</x>
+      <y>73</y>
+      <width>21</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checked">
+     <bool>false</bool>
+    </property>
+    <property name="tristate">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QLabel" name="sevInverLbl">
+    <property name="geometry">
+     <rect>
+      <x>130</x>
+      <y>73</y>
+      <width>71</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+      <underline>true</underline>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background:none;</string>
+    </property>
+    <property name="text">
+     <string>Inversions:</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="sev3rdLbl">
+    <property name="geometry">
+     <rect>
+      <x>350</x>
+      <y>73</y>
+      <width>21</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="text">
+     <string>3rd</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="sev3rdBox">
+    <property name="geometry">
+     <rect>
+      <x>370</x>
+      <y>73</y>
+      <width>21</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checked">
+     <bool>false</bool>
+    </property>
+    <property name="tristate">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="sevDominantBtn">
+    <property name="geometry">
+     <rect>
+      <x>155</x>
+      <y>10</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>D</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>4</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="sevMajorBtn">
+    <property name="geometry">
+     <rect>
+      <x>253</x>
+      <y>10</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>M</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>8</number>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QGroupBox" name="chord9thGroup">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>200</y>
+     <width>531</width>
+     <height>91</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>9</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="whatsThis">
+    <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'MS Shell Dlg 2'; font-size:9pt; font-weight:600; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;To play a chord left click and hold on a chord button, and play the root note on the keyboard. &lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;To set the inversion you scroll the mouse wheel or click on the desired inversion.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+   </property>
+   <property name="styleSheet">
+    <string notr="true"> QGroupBox {
+     background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+     border: 1px solid gray;
+     border-radius: 5px;
+  	 margin-top: 1ex;
+ }
+
+QGroupBox::title{
+	subcontrol-origin: margin;
+	subcontrol-position: top left; 
+	color:black;
+}
+
+QLabel{
+background:none;
+}
+
+
+QCheckBox{
+background:none;
+}</string>
+   </property>
+   <property name="title">
+    <string>9th</string>
+   </property>
+   <widget class="QChordButton" name="nineMajDomSus4Btn">
+    <property name="geometry">
+     <rect>
+      <x>5</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>sus</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>16</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineMajDomSharpBtn">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>#5</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>17</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineMajorDomBtn">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>10</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>MD</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>15</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineMajDomFlatBtn">
+    <property name="geometry">
+     <rect>
+      <x>75</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>b5</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>18</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineMinDomSharpBtn">
+    <property name="geometry">
+     <rect>
+      <x>155</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>#5</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>21</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineMinDomBtn">
+    <property name="geometry">
+     <rect>
+      <x>155</x>
+      <y>10</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>mD</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>19</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineMinDomFlatBtn">
+    <property name="geometry">
+     <rect>
+      <x>190</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>b5</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>22</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineMinDomSus4Btn">
+    <property name="geometry">
+     <rect>
+      <x>120</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>sus</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>20</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineAugmentedBtn">
+    <property name="geometry">
+     <rect>
+      <x>253</x>
+      <y>10</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>+</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>23</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineAugFlatBtn">
+    <property name="geometry">
+     <rect>
+      <x>270</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>b5</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>25</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineAugSharpBtn">
+    <property name="geometry">
+     <rect>
+      <x>235</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>#5</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>24</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineDomb9Btn">
+    <property name="geometry">
+     <rect>
+      <x>315</x>
+      <y>10</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>D95</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>26</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineDimb9Btn">
+    <property name="geometry">
+     <rect>
+      <x>315</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>D99</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>27</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineMajor9thBtn">
+    <property name="geometry">
+     <rect>
+      <x>377</x>
+      <y>10</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>M9</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>28</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineHalfDimB9Btn">
+    <property name="geometry">
+     <rect>
+      <x>485</x>
+      <y>10</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>Hdb</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>33</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineMinor9thBtn">
+    <property name="geometry">
+     <rect>
+      <x>440</x>
+      <y>10</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>m9</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>31</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineHalfDim9Btn">
+    <property name="geometry">
+     <rect>
+      <x>485</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>Hd9</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>34</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineMajor9thFlatBtn">
+    <property name="geometry">
+     <rect>
+      <x>395</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>b5</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>30</number>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineMajor9thSharpBtn">
+    <property name="geometry">
+     <rect>
+      <x>360</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>#5</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>29</number>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="nine1stBox">
+    <property name="geometry">
+     <rect>
+      <x>240</x>
+      <y>73</y>
+      <width>21</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checked">
+     <bool>false</bool>
+    </property>
+    <property name="tristate">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="nine3rdBox">
+    <property name="geometry">
+     <rect>
+      <x>340</x>
+      <y>73</y>
+      <width>21</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checked">
+     <bool>false</bool>
+    </property>
+    <property name="tristate">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QLabel" name="nine2ndLbl">
+    <property name="geometry">
+     <rect>
+      <x>270</x>
+      <y>73</y>
+      <width>21</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="text">
+     <string>2nd</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="nine3rdLbl">
+    <property name="geometry">
+     <rect>
+      <x>320</x>
+      <y>73</y>
+      <width>21</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="text">
+     <string>3rd</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="nineRootBox">
+    <property name="geometry">
+     <rect>
+      <x>202</x>
+      <y>73</y>
+      <width>21</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checked">
+     <bool>true</bool>
+    </property>
+    <property name="tristate">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QLabel" name="nine1stLbl">
+    <property name="geometry">
+     <rect>
+      <x>226</x>
+      <y>73</y>
+      <width>21</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="text">
+     <string>1st</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="nineInverLbl">
+    <property name="geometry">
+     <rect>
+      <x>110</x>
+      <y>73</y>
+      <width>71</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+      <underline>true</underline>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background:none;</string>
+    </property>
+    <property name="text">
+     <string>Inversions:</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="nine2ndBox">
+    <property name="geometry">
+     <rect>
+      <x>290</x>
+      <y>73</y>
+      <width>21</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checked">
+     <bool>false</bool>
+    </property>
+    <property name="tristate">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QLabel" name="nineRootLbl">
+    <property name="geometry">
+     <rect>
+      <x>177</x>
+      <y>73</y>
+      <width>31</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+      <weight>50</weight>
+      <bold>false</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>Root</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="nine4thLbl">
+    <property name="geometry">
+     <rect>
+      <x>370</x>
+      <y>73</y>
+      <width>21</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="text">
+     <string>4th</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="nine4thBox">
+    <property name="geometry">
+     <rect>
+      <x>390</x>
+      <y>73</y>
+      <width>21</width>
+      <height>17</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="checked">
+     <bool>false</bool>
+    </property>
+    <property name="tristate">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QChordButton" name="nineMajorMinorBtn">
+    <property name="geometry">
+     <rect>
+      <x>440</x>
+      <y>40</y>
+      <width>30</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px outset gray;
+border-radius: 5px;
+  	 margin-top: 1ex;
+</string>
+    </property>
+    <property name="text">
+     <string>m/M9</string>
+    </property>
+    <property name="chordId" stdset="0">
+     <number>32</number>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QPushButton" name="chordBoxCloseBtn">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>392</y>
+     <width>75</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>11</pointsize>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton{
+background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px solid gray;
+border-radius: 5px;
+border-style: outset;
+  	 margin-top: 1ex;
+}
+
+QPushButton:pressed{
+border-style:inset;
+}
+</string>
+   </property>
+   <property name="text">
+    <string>Close</string>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="arpeggioBox">
+   <property name="geometry">
+    <rect>
+     <x>230</x>
+     <y>400</y>
+     <width>81</width>
+     <height>17</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>10</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="whatsThis">
+    <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'MS Shell Dlg 2'; font-size:8.25pt; font-weight:600; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Check this box to play an arpeggio.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background:none;</string>
+   </property>
+   <property name="text">
+    <string>Arpeggio</string>
+   </property>
+  </widget>
+  <widget class="QGroupBox" name="chordProgBox">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>300</y>
+     <width>531</width>
+     <height>91</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>9</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="whatsThis">
+    <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'MS Shell Dlg 2'; font-size:9pt; font-weight:600; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;To save a chord progression right click and hold the chord button. It will save it into the chord progression. You can play back the current chord progression using the Play button. You can remove the last chord in the progression using the Undo button. You can clear the chord progression using the &amp;quot;CLEAR&amp;quot; button. You can save your chord progression into a MIDI file using the &amp;quot;SAVE&amp;quot; button.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+   </property>
+   <property name="styleSheet">
+    <string notr="true"> QGroupBox {
+     background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+     border: 1px solid gray;
+     border-radius: 5px;
+  	 margin-top: 1ex;
+ }
+
+QGroupBox::title{
+	subcontrol-origin: margin;
+	subcontrol-position: top left; 
+	color:black;
+}
+
+QLabel{
+background:none;
+}
+
+
+QCheckBox{
+background:none;
+}</string>
+   </property>
+   <property name="title">
+    <string>Saved Chords</string>
+   </property>
+   <widget class="QToolButton" name="chordPlayBtn">
+    <property name="geometry">
+     <rect>
+      <x>120</x>
+      <y>20</y>
+      <width>50</width>
+      <height>50</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>7</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QToolButton{
+background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px solid gray;
+border-radius: 5px;
+border-style: outset;
+  	 margin-top: 1ex;
+}
+
+QToolButton:pressed{
+border-style:inset;
+}
+</string>
+    </property>
+    <property name="text">
+     <string>Play</string>
+    </property>
+    <property name="icon">
+     <iconset resource="mainwindow.qrc">
+      <normaloff>:/icons/play.png</normaloff>:/icons/play.png</iconset>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>30</width>
+      <height>25</height>
+     </size>
+    </property>
+    <property name="toolButtonStyle">
+     <enum>Qt::ToolButtonTextUnderIcon</enum>
+    </property>
+   </widget>
+   <widget class="QToolButton" name="chordBackBtn">
+    <property name="geometry">
+     <rect>
+      <x>200</x>
+      <y>20</y>
+      <width>50</width>
+      <height>50</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>7</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QToolButton{
+background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px solid gray;
+border-radius: 5px;
+border-style: outset;
+  	 margin-top: 1ex;
+}
+
+QToolButton:pressed{
+border-style:inset;
+}
+</string>
+    </property>
+    <property name="text">
+     <string>Undo</string>
+    </property>
+    <property name="icon">
+     <iconset resource="mainwindow.qrc">
+      <normaloff>:/icons/undo.png</normaloff>:/icons/undo.png</iconset>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>30</width>
+      <height>25</height>
+     </size>
+    </property>
+    <property name="toolButtonStyle">
+     <enum>Qt::ToolButtonTextUnderIcon</enum>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="chordClearBtn">
+    <property name="geometry">
+     <rect>
+      <x>280</x>
+      <y>20</y>
+      <width>50</width>
+      <height>50</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>9</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton{
+background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px solid gray;
+border-radius: 5px;
+border-style: outset;
+  	 margin-top: 1ex;
+}
+
+QPushButton:pressed{
+border-style:inset;
+}
+</string>
+    </property>
+    <property name="text">
+     <string>CLEAR</string>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>45</width>
+      <height>45</height>
+     </size>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="chordSaveBtn">
+    <property name="geometry">
+     <rect>
+      <x>360</x>
+      <y>20</y>
+      <width>50</width>
+      <height>50</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>9</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton{
+background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px solid gray;
+border-radius: 5px;
+border-style: outset;
+  	 margin-top: 1ex;
+}
+
+QPushButton:pressed{
+border-style:inset;
+}
+</string>
+    </property>
+    <property name="text">
+     <string>SAVE</string>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>45</width>
+      <height>45</height>
+     </size>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QPushButton" name="legendShowBtn">
+   <property name="geometry">
+    <rect>
+     <x>440</x>
+     <y>392</y>
+     <width>75</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>11</pointsize>
+    </font>
+   </property>
+   <property name="toolTip">
+    <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Sans'; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;img src=&quot;:/images/legend.png&quot; /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+   </property>
+   <property name="whatsThis">
+    <string>You can hover over this button for a quick reference to the legend, or click it to bring up a permanent legend window.</string>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton{
+background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px solid gray;
+border-radius: 5px;
+border-style: outset;
+  	 margin-top: 1ex;
+}
+
+QPushButton:pressed{
+border-style:inset;
+}
+</string>
+   </property>
+   <property name="text">
+    <string>Legend</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="virHelpBtn">
+   <property name="geometry">
+    <rect>
+     <x>519</x>
+     <y>392</y>
+     <width>21</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>11</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="toolTip">
+    <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'MS Shell Dlg 2'; font-size:11pt; font-weight:600; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Click this button then click on any section for help.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+   </property>
+   <property name="whatsThis">
+    <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'MS Shell Dlg 2'; font-size:11pt; font-weight:600; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton{
+background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                       stop: 0 #E0E0E0, stop: 1 #FFFFFF);
+border: 1px solid gray;
+border-radius: 5px;
+border-style: outset;
+  	 margin-top: 1ex;
+}
+
+QPushButton:pressed{
+border-style:inset;
+}
+</string>
+   </property>
+   <property name="text">
+    <string>?</string>
+   </property>
+  </widget>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <customwidgets>
+  <customwidget>
+   <class>QChordButton</class>
+   <extends>QPushButton</extends>
+   <header>qchordbutton.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="mainwindow.qrc"/>
+ </resources>
+ <connections>
+  <connection>
+   <sender>chordBoxCloseBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>chordbox</receiver>
+   <slot>chordCloseWin()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>35</x>
+     <y>392</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>128</x>
+     <y>299</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>triadRootBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>triadRootToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>122</x>
+     <y>75</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>125</x>
+     <y>95</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>triad1stBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>triadFirstToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>177</x>
+     <y>75</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>242</x>
+     <y>96</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>triad2ndBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>triadSecondToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>350</x>
+     <y>77</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>358</x>
+     <y>96</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>sevRootBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>sevRootToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>123</x>
+     <y>185</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>130</x>
+     <y>197</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>sev1stBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>sevFirstToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>176</x>
+     <y>182</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>181</x>
+     <y>193</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>sev2ndBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>sevSecondToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>232</x>
+     <y>180</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>288</x>
+     <y>195</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>sev3rdBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>sevThirdToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>380</x>
+     <y>181</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>415</x>
+     <y>197</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>nineRootBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>nineRootToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>126</x>
+     <y>281</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>155</x>
+     <y>317</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>nine1stBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>nineFirstToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>250</x>
+     <y>280</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>220</x>
+     <y>305</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>nine2ndBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>nineSecondToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>300</x>
+     <y>279</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>290</x>
+     <y>318</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>nine3rdBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>nineThirdToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>350</x>
+     <y>283</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>336</x>
+     <y>304</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>nine4thBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>nineFourthToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>400</x>
+     <y>282</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>422</x>
+     <y>318</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>arpeggioBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>chordbox</receiver>
+   <slot>arpeggioToggled(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>246</x>
+     <y>400</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>374</x>
+     <y>306</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>legendShowBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>chordbox</receiver>
+   <slot>chordOpenLegend()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>477</x>
+     <y>406</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>416</x>
+     <y>408</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>chordClearBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>chordbox</receiver>
+   <slot>chordClearProg()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>314</x>
+     <y>352</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>440</x>
+     <y>346</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>chordSaveBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>chordbox</receiver>
+   <slot>chordSaveProg()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>403</x>
+     <y>325</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>452</x>
+     <y>313</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>chordPlayBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>chordbox</receiver>
+   <slot>chordPlayProg()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>141</x>
+     <y>353</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>101</x>
+     <y>353</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>chordBackBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>chordbox</receiver>
+   <slot>chordUndoProg()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>242</x>
+     <y>350</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>108</x>
+     <y>371</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>virHelpBtn</sender>
+   <signal>clicked()</signal>
+   <receiver>chordbox</receiver>
+   <slot>chordWhatsThis()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>535</x>
+     <y>407</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>523</x>
+     <y>375</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+ <slots>
+  <slot>chordCloseWin()</slot>
+  <slot>triadRootToggled(bool)</slot>
+  <slot>triadFirstToggled(bool)</slot>
+  <slot>triadSecondToggled(bool)</slot>
+  <slot>sevRootToggled(bool)</slot>
+  <slot>sevFirstToggled(bool)</slot>
+  <slot>sevSecondToggled(bool)</slot>
+  <slot>sevThirdToggled(bool)</slot>
+  <slot>nineRootToggled(bool)</slot>
+  <slot>nineFirstToggled(bool)</slot>
+  <slot>nineSecondToggled(bool)</slot>
+  <slot>nineThirdToggled(bool)</slot>
+  <slot>nineFourthToggled(bool)</slot>
+  <slot>arpeggioToggled(bool)</slot>
+  <slot>chordOpenLegend()</slot>
+  <slot>chordPlayProg()</slot>
+  <slot>chordClearProg()</slot>
+  <slot>chordUndoProg()</slot>
+  <slot>chordSaveProg()</slot>
+  <slot>chordWhatsThis()</slot>
+ </slots>
+</ui>
